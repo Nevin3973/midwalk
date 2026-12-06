@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://midwalk-advertising.netlify.app/sitemap.xml

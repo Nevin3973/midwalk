@@ -1,0 +1,1095 @@
+/* ==========================================================================
+   MIDWALK ADVERTISING — Uncropped, Photography-First Stylesheet
+   Typography: Archivo (Headings) + IBM Plex Sans (Body & UI)
+   Zero forced-aspect cropping, zero repetitive SaaS card grids.
+   ========================================================================== */
+
+:root {
+  --bg:             #ffffff;
+  --bg-neutral:     #f3f7fc;
+  --navy-deep:      #0a1a33;
+  --navy-card:      #112749;
+
+  --btn-navy:       #132c52;
+  --btn-navy-hover: #0c1f3c;
+  --sky:            #3c9ae8;
+  --sky-light:      #7dc2fb;
+
+  --ink:            #0f1b2d;
+  --ink-body:       #3d4d63;
+  --ink-muted:      #62748c;
+  --ink-on-dark:    #c6d6ea;
+  --ink-dim-dark:   #8ca4c2;
+
+  --border:         #dce6f2;
+  --border-strong:  #c2d2e4;
+  --border-dark:    rgba(125, 194, 251, 0.16);
+
+  --whatsapp:       #1d8a4e;
+  --whatsapp-hover: #156f3d;
+
+  --font-head:      'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body:      'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --radius:         5px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  background: var(--bg);
+  color: var(--ink-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+section[id],
+div[id],
+footer[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: clamp(2.4rem, 4.2vw, 3.6rem) 0;
+}
+
+.section-neutral {
+  background: var(--bg-neutral);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-navy {
+  background: var(--navy-deep);
+  color: var(--ink-on-dark);
+}
+
+.section-navy h1,
+.section-navy h2,
+.section-navy h3,
+.section-navy strong {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   STICKY HEADER
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-body);
+  padding: 0.25rem 0;
+  transition: color 0.14s ease;
+}
+
+.nav-link:hover,
+.nav-link-active {
+  color: var(--btn-navy);
+}
+
+/* ==========================================================================
+   BUTTONS & INLINE LINKS
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1;
+  min-height: 44px;
+  padding: 0.68rem 1.3rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--btn-navy);
+  color: #ffffff;
+  border-color: var(--btn-navy);
+}
+
+.btn-primary:hover {
+  background: var(--btn-navy-hover);
+  border-color: var(--btn-navy-hover);
+}
+
+.btn-hero-primary {
+  background: #173a6b;
+  color: #ffffff;
+  border-color: var(--sky);
+}
+
+.btn-hero-primary:hover {
+  background: #1e4b88;
+  border-color: var(--sky-light);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--btn-navy);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-neutral);
+  border-color: var(--btn-navy);
+}
+
+.btn-dark-outline {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  border-color: rgba(125, 194, 251, 0.34);
+}
+
+.btn-dark-outline:hover {
+  background: rgba(60, 154, 232, 0.18);
+  border-color: var(--sky-light);
+}
+
+.inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--btn-navy);
+  border-bottom: 1.5px solid var(--sky);
+  padding-bottom: 0.1rem;
+  transition: color 0.14s ease, gap 0.14s ease;
+}
+
+.inline-link:hover {
+  color: var(--sky);
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   DEEP NAVY HERO (Clean, No Cliché 3-Stat Boxes)
+   ========================================================================== */
+
+.hero-canvas {
+  background: linear-gradient(180deg, var(--navy-deep) 0%, #0d213f 100%);
+  color: var(--ink-on-dark);
+  padding: clamp(2rem, 4vw, 3.25rem) 0 clamp(2.25rem, 4.2vw, 3.5rem);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.hero-canvas h1 {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   INTERACTIVE VAN STAGE & TOOLBAR
+   ========================================================================== */
+
+.van-shell {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(125, 194, 251, 0.26);
+  background: #071326;
+}
+
+.van-shell-light {
+  border-color: var(--border-strong);
+  background: #ffffff;
+}
+
+.van-toolbar-dark {
+  background: #09182e;
+  border-top: 1px solid var(--border-dark);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.van-toolbar-light {
+  background: var(--bg-neutral);
+  border-top: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.van-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  min-width: 0;
+  flex: 1;
+}
+
+.van-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.van-tab-dark {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.45rem 0.62rem;
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: var(--ink-dim-dark);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.van-tab-dark:hover {
+  color: #ffffff;
+}
+
+.van-tab-dark-active {
+  color: #ffffff;
+  font-weight: 600;
+  border-bottom-color: var(--sky-light);
+}
+
+.van-tab-light {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.45rem 0.62rem;
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.van-tab-light:hover {
+  color: var(--ink);
+}
+
+.van-tab-light-active {
+  color: var(--btn-navy);
+  font-weight: 600;
+  border-bottom-color: var(--sky);
+}
+
+.van-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.van-action-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.3rem 0.68rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid rgba(125, 194, 251, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.van-action-dark:hover {
+  background: rgba(60, 154, 232, 0.22);
+  border-color: var(--sky-light);
+}
+
+.van-action-dark-active {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: #ffffff;
+}
+
+.van-action-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0.3rem 0.68rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.van-action-light:hover {
+  background: #e6eff9;
+  border-color: var(--btn-navy);
+}
+
+.van-action-light-active {
+  background: var(--btn-navy);
+  border-color: var(--btn-navy);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   INFINITE CLIENT LOGO MARQUEE (LARGE PROMINENT EMBLEMS)
+   ========================================================================== */
+
+.marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.4rem 0;
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: midwalk-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 2.75rem;
+  padding-right: 2.75rem;
+  flex-shrink: 0;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.marquee-item:hover {
+  transform: translateY(-2px);
+}
+
+.logo-medallion {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  padding: 3px;
+  background: #ffffff;
+  border: 2px solid var(--border);
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(10, 26, 51, 0.08);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.marquee-item:hover .logo-medallion {
+  border-color: var(--sky);
+  box-shadow: 0 8px 18px rgba(10, 26, 51, 0.14);
+}
+
+.logo-medallion img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.marquee-brand-name {
+  font-family: var(--font-head);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@keyframes midwalk-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   INSTAGRAM REELS & OUTDOOR DISPLAY VIDEOS (9:16 PORTRAIT — ZERO CROPPING)
+   ========================================================================== */
+
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.reel-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.reel-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 560px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #071326;
+  border: 1px solid var(--border-dark);
+}
+
+.reel-poster-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.reel-poster-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.reel-poster-btn:hover img {
+  transform: scale(1.025);
+}
+
+.reel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 19, 38, 0.25) 0%, rgba(7, 19, 38, 0.1) 50%, rgba(7, 19, 38, 0.6) 100%);
+  pointer-events: none;
+}
+
+.reel-format-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(10, 26, 51, 0.85);
+  color: #ffffff;
+  border: 1px solid rgba(125, 194, 251, 0.35);
+  border-radius: 4px;
+  padding: 0.24rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.reel-play-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(19, 44, 82, 0.9);
+  border: 2px solid var(--sky-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.reel-poster-btn:hover .reel-play-circle {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--sky);
+}
+
+.reel-video,
+.reel-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: #000000;
+}
+
+.reel-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(10, 26, 51, 0.88);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.reel-meta {
+  padding-top: 0.7rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   INTERACTIVE SPLIT SERVICES SHOWCASE (UNCROPPED REAL PHOTOS)
+   ========================================================================== */
+
+.services-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.service-list {
+  border-top: 1px solid var(--border-strong);
+}
+
+.service-row {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 1.15rem 0.9rem;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  display: block;
+  transition: background-color 0.15s ease, border-left-color 0.15s ease;
+}
+
+.service-row:hover {
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.service-row-active {
+  background: #ffffff;
+  border-left-color: var(--sky);
+}
+
+.service-stage {
+  background: var(--navy-deep);
+  border-radius: var(--radius);
+  padding: 1rem;
+  border: 1px solid var(--border-strong);
+}
+
+/* Portrait Diptych (Shows two 9:16 photos completely uncropped side by side!) */
+.stage-diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.stage-photo {
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+  background: #071326;
+}
+
+.stage-diptych .stage-photo {
+  max-height: 440px;
+}
+
+/* ==========================================================================
+   TRUE NATURAL-RATIO MASONRY GALLERY (ZERO CROPPING!)
+   ========================================================================== */
+
+.masonry-wall {
+  column-count: 4;
+  column-gap: 1rem;
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.1rem;
+  display: inline-block;
+  width: 100%;
+}
+
+.masonry-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-neutral);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.16s ease;
+}
+
+.masonry-btn:hover {
+  border-color: var(--sky);
+}
+
+.masonry-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   CLEAN HORIZONTAL RULED LOCATIONS DIRECTORY (NO 3-CARD TEMPLATE)
+   ========================================================================== */
+
+.location-table {
+  border-top: 1px solid var(--border-strong);
+}
+
+.location-row {
+  display: grid;
+  grid-template-columns: 190px 1fr auto;
+  gap: 1.25rem 2rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.city-link {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 1px;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.city-link:hover {
+  color: var(--btn-navy);
+  border-bottom-color: var(--sky);
+}
+
+/* ==========================================================================
+   UNCROPPED DEDICATED SEO PAGE MEDIA
+   ========================================================================== */
+
+.seo-hero-media {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(125, 194, 251, 0.25);
+  background: #071326;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seo-hero-media img {
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  object-fit: contain;
+  display: block;
+}
+
+.seo-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.seo-photo-frame {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-dark);
+  background: #071326;
+}
+
+.seo-photo-frame img {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================================================
+   ROUNDED SOCIAL ICONS & FLOATING WHATSAPP
+   ========================================================================== */
+
+.social-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  color: var(--btn-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.social-btn:hover {
+  background: var(--btn-navy);
+  border-color: var(--btn-navy);
+  color: #ffffff;
+}
+
+.social-btn-wa {
+  color: var(--whatsapp);
+  border-color: #bfe2cd;
+  background: #f2fbf5;
+}
+
+.social-btn-wa:hover {
+  background: var(--whatsapp);
+  border-color: var(--whatsapp);
+  color: #ffffff;
+}
+
+.social-btn-dark {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border-dark);
+  color: #e4eef9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.social-btn-dark:hover {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: #ffffff;
+}
+
+.wa-float {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 990;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--whatsapp);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(10, 26, 51, 0.34);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.wa-float:hover {
+  background: var(--whatsapp-hover);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   FORMS & FOOTER
+   ========================================================================== */
+
+.field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 43px;
+  font-size: 16px;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 0.56rem 0.8rem;
+  transition: border-color 0.14s ease;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--sky);
+}
+
+.footer-link {
+  color: var(--ink-on-dark);
+  transition: color 0.14s ease;
+}
+
+.footer-link:hover {
+  color: var(--sky-light);
+}
+
+/* ==========================================================================
+   LAYOUT GRIDS
+   ========================================================================== */
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr 1fr 1fr;
+  gap: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.form-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .masonry-wall {
+    column-count: 3;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-layout,
+  .services-split,
+  .two-col,
+  .seo-photo-grid,
+  .reels-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .reel-stage {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .location-row {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .masonry-wall {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 860px) {
+  .desktop-only { display: none !important; }
+  .mobile-only { display: inline-flex !important; }
+}
+
+@media (min-width: 861px) {
+  .mobile-only { display: none !important; }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .section {
+    padding: 2rem 0;
+  }
+
+  .hero-canvas {
+    padding: 1.5rem 0 1.85rem;
+  }
+
+  .hero-cta-row .btn {
+    flex: 1 1 145px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.86rem;
+  }
+
+  .van-toolbar-dark,
+  .van-toolbar-light {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.55rem 0.65rem;
+  }
+
+  .van-actions {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.4rem;
+  }
+
+  .marquee-group {
+    gap: 1.75rem;
+    padding-right: 1.75rem;
+  }
+
+  .logo-medallion {
+    width: 64px;
+    height: 64px;
+  }
+
+  .marquee-brand-name {
+    font-size: 0.94rem;
+  }
+
+  .stage-diptych {
+    gap: 0.5rem;
+  }
+
+  .masonry-wall {
+    column-count: 2;
+    column-gap: 0.65rem;
+  }
+
+  .masonry-item {
+    margin-bottom: 0.85rem;
+  }
+
+  .form-two-col {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.35rem 1rem;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer {
+    padding-bottom: 4.5rem;
+  }
+
+  .wa-float {
+    bottom: 14px;
+    right: 14px;
+    width: 48px;
+    height: 48px;
+  }
+}
