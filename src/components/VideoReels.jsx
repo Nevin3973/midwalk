@@ -20,21 +20,10 @@ export default function VideoReels() {
   return (
     <section id="videos" className="section section-navy">
       <div className="container">
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'baseline',
-            justifyContent: 'space-between',
-            gap: '0.75rem 1.5rem',
-            marginBottom: '1.75rem',
-          }}
-        >
+        <div className="section-header">
           <div>
-            <h2 style={{ fontSize: 'clamp(1.55rem, 2.6vw, 2.05rem)', marginBottom: '0.3rem' }}>
-              See our displays in action
-            </h2>
-            <p style={{ fontSize: '0.94rem', color: 'var(--ink-on-dark)', maxWidth: '580px' }}>
+            <h2 className="section-title">See our displays in action</h2>
+            <p className="section-subtitle section-subtitle-dark" style={{ maxWidth: '580px' }}>
               Watch our mobile LED vans, roadshows, and Kozhikode LED walls live on the street.
             </p>
           </div>
@@ -43,15 +32,18 @@ export default function VideoReels() {
             href="https://www.instagram.com/midwalk_advertising/reels/"
             target="_blank"
             rel="noreferrer"
-            className="btn btn-dark-outline"
-            style={{ minHeight: '38px', padding: '0.48rem 1rem', fontSize: '0.84rem' }}
+            className="btn btn-dark-outline section-cta-btn"
           >
-            More reels on Instagram <ArrowUpRight size={14} />
+            More reels on Instagram <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
 
-        {/* Exact 9:16 Vertical Video / Instagram Reel Grid (Zero Cropping) */}
-        <div className="reels-grid">
+        {/* Exact 9:16 Vertical Video / Instagram Reel Grid (Horizontal Snap Strip on Phones) */}
+        <div
+          className="reels-grid"
+          role="region"
+          aria-label="Outdoor display video reels"
+        >
           {VIDEO_REELS.map((reel) => {
             const isPlaying = Boolean(playingIds[reel.id]);
             const embedUrl = getInstagramEmbedUrl(reel.instagramUrl);
@@ -87,7 +79,7 @@ export default function VideoReels() {
                         aria-label={`Close ${reel.title} player`}
                         className="reel-close-btn"
                       >
-                        <X size={16} />
+                        <X size={17} aria-hidden="true" />
                       </button>
                     </>
                   ) : (
@@ -108,7 +100,7 @@ export default function VideoReels() {
                 </div>
 
                 <div className="reel-meta">
-                  <div>
+                  <div style={{ minInlineSize: 0 }}>
                     <h3 style={{ fontSize: '0.98rem', fontWeight: 700, color: '#ffffff', lineHeight: 1.3 }}>
                       {reel.title}
                     </h3>
@@ -122,10 +114,9 @@ export default function VideoReels() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`Watch ${reel.title} on Instagram`}
-                      className="footer-link"
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem', fontSize: '0.78rem', fontWeight: 600, flexShrink: 0 }}
+                      className="footer-link reel-ig-link"
                     >
-                      Instagram <ArrowUpRight size={13} />
+                      Instagram <ArrowUpRight size={13} aria-hidden="true" />
                     </a>
                   )}
                 </div>
@@ -137,4 +128,3 @@ export default function VideoReels() {
     </section>
   );
 }
-

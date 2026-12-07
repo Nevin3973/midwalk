@@ -21,28 +21,20 @@ export default function DedicatedSEOPage({ page }) {
         <div className="container">
           <nav
             aria-label="Breadcrumb"
-            style={{
-              display: 'inline-flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              gap: '0.35rem',
-              fontSize: '0.8rem',
-              color: 'var(--ink-dim-dark)',
-              marginBottom: '1.15rem',
-            }}
+            className="seo-breadcrumb"
           >
             <Link to="/" className="footer-link" style={{ fontWeight: 500 }}>
               Home
             </Link>
             {page.parentCrumb && (
               <>
-                <ChevronRight size={13} />
+                <ChevronRight size={13} aria-hidden="true" />
                 <Link to={page.parentCrumb.to} className="footer-link" style={{ fontWeight: 500 }}>
                   {page.parentCrumb.label}
                 </Link>
               </>
             )}
-            <ChevronRight size={13} />
+            <ChevronRight size={13} aria-hidden="true" />
             <span style={{ color: '#ffffff', fontWeight: 600 }}>{page.breadcrumb}</span>
           </nav>
 
@@ -60,9 +52,9 @@ export default function DedicatedSEOPage({ page }) {
               </p>
               <h1
                 style={{
-                  fontSize: 'clamp(1.9rem, 3.6vw, 2.75rem)',
+                  fontSize: 'clamp(1.55rem, 1.15rem + 2.8vw, 2.75rem)',
                   fontWeight: 800,
-                  lineHeight: 1.1,
+                  lineHeight: 1.12,
                   marginBottom: '0.85rem',
                   color: '#ffffff',
                 }}
@@ -83,7 +75,7 @@ export default function DedicatedSEOPage({ page }) {
 
               <div className="hero-cta-row">
                 <a href="tel:+919061259745" className="btn btn-hero-primary">
-                  <Phone size={15} /> Call +91 9061 259 745
+                  <Phone size={15} aria-hidden="true" /> Call +91 9061 259 745
                 </a>
                 <a href={waHref} target="_blank" rel="noreferrer" className="btn btn-dark-outline">
                   <WhatsAppIcon size={15} color="#4ade80" /> WhatsApp
@@ -103,7 +95,7 @@ export default function DedicatedSEOPage({ page }) {
       <section className="section">
         <div className="container">
           <div style={{ maxWidth: '640px', marginBottom: '1.5rem' }}>
-            <h2 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)' }}>{page.pointsTitle}</h2>
+            <h2 style={{ fontSize: 'clamp(1.45rem, 1.1rem + 1.8vw, 2rem)' }}>{page.pointsTitle}</h2>
           </div>
 
           <div className="two-col" style={{ gap: '1.75rem 2.75rem' }}>
@@ -130,7 +122,7 @@ export default function DedicatedSEOPage({ page }) {
               <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.85rem' }}>
                 Cities we cover in {page.breadcrumb}
               </h3>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem 1.25rem' }}>
+              <div className="city-links-wrap">
                 {page.districtsList.map((d) => (
                   <Link key={d.slug} to={d.slug} className="city-link">
                     {d.name}
@@ -145,14 +137,14 @@ export default function DedicatedSEOPage({ page }) {
       <section className="section section-navy">
         <div className="container">
           <div style={{ maxWidth: '600px', marginBottom: '1.5rem' }}>
-            <h2 style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2rem)' }}>
+            <h2 style={{ fontSize: 'clamp(1.45rem, 1.1rem + 1.8vw, 2rem)' }}>
               Recent campaigns
             </h2>
           </div>
 
           <div className="seo-photo-grid">
             {page.photos.map((photo) => (
-              <article key={photo.title} style={{ display: 'flex', flexDirection: 'column' }}>
+              <article key={photo.title} style={{ display: 'flex', flexDirection: 'column', minInlineSize: 0 }}>
                 <div className="seo-photo-frame">
                   <img src={photo.image} alt={photo.title} loading="lazy" />
                 </div>
@@ -177,7 +169,7 @@ export default function DedicatedSEOPage({ page }) {
                       alignSelf: 'flex-start',
                     }}
                   >
-                    View on Instagram <ArrowUpRight size={13} />
+                    View on Instagram <ArrowUpRight size={13} aria-hidden="true" />
                   </a>
                 </div>
               </article>
@@ -191,13 +183,13 @@ export default function DedicatedSEOPage({ page }) {
           <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '0.85rem' }}>
             Other services &amp; locations
           </h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem 1.25rem' }}>
+          <div className="city-links-wrap">
             <Link to="/" className="city-link">
               Home
             </Link>
             {page.related.map((rel) => (
               <Link key={rel.to} to={rel.to} className="city-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
-                {rel.label} <ArrowRight size={13} />
+                {rel.label} <ArrowRight size={13} aria-hidden="true" />
               </Link>
             ))}
           </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 
 const CAMPAIGNS = [
@@ -46,39 +46,46 @@ const CAMPAIGNS = [
 
 export default function CampaignGallery() {
   const [lightbox, setLightbox] = useState(null);
+  const dialogRef = useRef(null);
+
+  const closeLightbox = () => {
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    }
+    document.body.style.overflow = '';
+    setLightbox(null);
+  };
 
   useEffect(() => {
-    if (!lightbox) return;
-    document.body.style.overflow = 'hidden';
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setLightbox(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
+    const dialog = dialogRef.current;
+    if (!dialog) return undefined;
+
+    if (lightbox) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      document.body.style.overflow = 'hidden';
+    } else {
+      if (dialog.open) {
+        dialog.close();
+      }
+      document.body.style.overflow = '';
+    }
+
     return () => {
       document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKeyDown);
     };
   }, [lightbox]);
 
   return (
     <section id="work" className="section">
       <div className="container">
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'baseline',
-            justifyContent: 'space-between',
-            gap: '0.75rem 1.5rem',
-            marginBottom: '1.65rem',
-          }}
-        >
+        <div className="section-header">
           <div>
-            <h2 style={{ fontSize: 'clamp(1.55rem, 2.6vw, 2.05rem)', marginBottom: '0.25rem' }}>
-              Recent work
-            </h2>
-            <p style={{ fontSize: '0.94rem', color: 'var(--ink-body)' }}>
-              Campaign photos from @midwalk_advertising. Click any image to view full size.
+            <h2 className="section-title">Recent work</h2>
+            <p className="section-subtitle">
+              Campaign photos from @midwalk_advertising. Tap any image to view full size.
             </p>
           </div>
 
@@ -86,10 +93,9 @@ export default function CampaignGallery() {
             href="https://www.instagram.com/midwalk_advertising/"
             target="_blank"
             rel="noreferrer"
-            className="btn btn-secondary"
-            style={{ minHeight: '38px', padding: '0.48rem 1rem', fontSize: '0.84rem' }}
+            className="btn btn-secondary section-cta-btn"
           >
-            More on Instagram <ArrowUpRight size={14} />
+            More on Instagram <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
 
@@ -106,26 +112,16 @@ export default function CampaignGallery() {
                 <img src={post.image} alt={post.caption} loading="lazy" />
               </button>
 
-              <div
-                style={{
-                  paddingTop: '0.5rem',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  justifyContent: 'space-between',
-                  gap: '0.5rem',
-                }}
-              >
-                <h3 style={{ fontSize: '0.88rem', fontWeight: 600, lineHeight: 1.32, color: 'var(--ink)' }}>
-                  {post.caption}
-                </h3>
+              <div className="masonry-caption-row">
+                <h3 className="masonry-caption-title">{post.caption}</h3>
                 <a
                   href={post.postUrl}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Open ${post.caption} on Instagram`}
-                  style={{ display: 'inline-flex', alignItems: 'center', flexShrink: 0, padding: '0.1rem', color: 'var(--btn-navy)' }}
+                  className="masonry-ig-btn"
                 >
-                  <ArrowUpRight size={14} />
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>
             </article>
@@ -133,79 +129,34 @@ export default function CampaignGallery() {
         </div>
       </div>
 
-      {lightbox && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightbox.caption}
-          onClick={() => setLightbox(null)}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 1100,
-            background: 'rgba(6, 15, 30, 0.9)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '0.85rem',
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              maxWidth: '820px',
-              width: '100%',
-              background: 'var(--navy-card)',
-              border: '1px solid var(--border-dark)',
-              borderRadius: 'var(--radius)',
-              overflow: 'hidden',
-            }}
-          >
+      <dialog
+        ref={dialogRef}
+        className="lightbox-dialog"
+        aria-label={lightbox ? lightbox.caption : 'Campaign photo preview'}
+        onClose={() => setLightbox(null)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) closeLightbox();
+        }}
+      >
+        {lightbox && (
+          <div className="lightbox-card">
             <div style={{ position: 'relative', background: 'var(--navy-deep)' }}>
               <img
                 src={lightbox.image}
                 alt={lightbox.caption}
-                style={{
-                  width: '100%',
-                  maxHeight: '76dvh',
-                  objectFit: 'contain',
-                  display: 'block',
-                }}
+                className="lightbox-img"
               />
               <button
                 type="button"
-                onClick={() => setLightbox(null)}
+                onClick={closeLightbox}
                 aria-label="Close photo"
-                style={{
-                  position: 'absolute',
-                  top: '10px',
-                  right: '10px',
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '50%',
-                  border: '1px solid var(--border-dark)',
-                  background: 'rgba(10, 26, 51, 0.88)',
-                  color: '#ffffff',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  cursor: 'pointer',
-                }}
+                className="lightbox-close-btn"
               >
-                <X size={18} />
+                <X size={18} aria-hidden="true" />
               </button>
             </div>
 
-            <div
-              style={{
-                padding: '0.85rem 1.15rem',
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '0.75rem',
-              }}
-            >
+            <div className="lightbox-footer">
               <strong style={{ fontFamily: 'var(--font-head)', fontSize: '0.96rem', color: '#ffffff' }}>
                 {lightbox.caption}
               </strong>
@@ -214,14 +165,14 @@ export default function CampaignGallery() {
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-hero-primary"
-                style={{ minHeight: '36px', padding: '0.45rem 0.95rem', fontSize: '0.83rem' }}
+                style={{ minBlockSize: '40px', padding: '0.45rem 0.95rem', fontSize: '0.84rem' }}
               >
-                Open on Instagram <ArrowUpRight size={14} />
+                Open on Instagram <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   );
 }

@@ -1,26 +1,65 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, Phone } from 'lucide-react';
 import Link from './Link';
+import { navigate } from '../routerUtils';
 
 const PHONE_PRIMARY = '+91 9061 259 745';
 const PHONE_PRIMARY_TEL = '+919061259745';
 
 export default function Navbar({ currentPath = '/' }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const dialogRef = useRef(null);
+
+  const closeMenu = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    }
+    document.body.style.overflow = '';
+    setMenuOpen(false);
+  }, []);
+
+  const openMenu = () => {
+    setMenuOpen(true);
+  };
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setMenuOpen(false);
-    };
-    if (menuOpen) window.addEventListener('keydown', onKeyDown);
+    const dialog = dialogRef.current;
+    if (!dialog) return undefined;
+
+    if (menuOpen) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+      document.body.style.overflow = 'hidden';
+    } else {
+      if (dialog.open) {
+        dialog.close();
+      }
+      document.body.style.overflow = '';
+    }
+
     return () => {
       document.body.style.overflow = '';
-      window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
 
-  const closeMenu = () => setMenuOpen(false);
+  // Automatically close the mobile drawer if the viewport widens to desktop layout
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const mq = window.matchMedia('(min-width: 961px)');
+    const handleChange = (e) => {
+      if (e.matches) closeMenu();
+    };
+    mq.addEventListener('change', handleChange);
+    return () => mq.removeEventListener('change', handleChange);
+  }, [menuOpen, closeMenu]);
+
+  const handleDrawerContact = (e) => {
+    e.preventDefault();
+    closeMenu();
+    navigate('#contact');
+  };
 
   const navLinks = [
     { label: 'LED Vans', to: '/mobile-led-vans' },
@@ -30,55 +69,40 @@ export default function Navbar({ currentPath = '/' }) {
     { label: 'Locations', to: '/#coverage' },
   ];
 
+  const drawerLinks = [
+    ['Home', '/'],
+    ['Mobile LED Vans', '/mobile-led-vans'],
+    ['LED Walls (Kozhikode)', '/led-walls-kozhikode'],
+    ['Roadshow Vans', '/roadshow-vans'],
+    ['Kerala', '/kerala'],
+    ['Karnataka', '/karnataka'],
+    ['Tamil Nadu', '/tamil-nadu'],
+    ['Videos & Reels', '/#videos'],
+    ['Recent Work', '/#work'],
+  ];
+
   return (
     <header className="site-header">
-      <div
-        className="container"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          height: '4.25rem',
-        }}
-      >
+      <div className="container header-inner">
         {/* MIDWALK Wordmark */}
-        <Link to="/" style={{ display: 'inline-flex', flexDirection: 'column' }}>
-          <span
-            style={{
-              fontFamily: 'var(--font-head)',
-              fontSize: '1.45rem',
-              letterSpacing: '0.03em',
-              color: 'var(--ink)',
-              lineHeight: 1,
-            }}
-          >
+        <Link to="/" className="brand-wordmark">
+          <span className="brand-wordmark-title">
             <span style={{ fontWeight: 800, color: 'var(--btn-navy)' }}>MID</span>
             <span style={{ fontWeight: 500, color: 'var(--ink)' }}>WALK</span>
           </span>
-          <span
-            style={{
-              fontSize: '0.55rem',
-              fontWeight: 600,
-              letterSpacing: '0.14em',
-              color: 'var(--ink-muted)',
-              marginTop: '0.2rem',
-              textTransform: 'uppercase',
-            }}
-          >
-            Take Your Brand For A Ride
-          </span>
+          <span className="brand-wordmark-sub">Take Your Brand For A Ride</span>
         </Link>
 
         {/* Clean Desktop Navigation */}
-        <nav className="desktop-only" style={{ display: 'flex', alignItems: 'center', gap: '1.75rem' }}>
+        <nav className="header-nav desktop-only" aria-label="Primary">
           {navLinks.map((item) => {
             const isActive = currentPath === item.to;
             return (
               <Link
                 key={item.label}
                 to={item.to}
+                aria-current={isActive ? 'page' : undefined}
                 className={isActive ? 'nav-link nav-link-active' : 'nav-link'}
-                style={isActive ? { fontWeight: 600 } : undefined}
               >
                 {item.label}
               </Link>
@@ -87,141 +111,95 @@ export default function Navbar({ currentPath = '/' }) {
         </nav>
 
         {/* Desktop Direct Phone + Contact Button */}
-        <div className="desktop-only" style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
-          <a
-            href={`tel:${PHONE_PRIMARY_TEL}`}
-            style={{ fontSize: '0.88rem', fontWeight: 600, color: 'var(--ink)' }}
-          >
+        <div className="header-cta desktop-only">
+          <a href={`tel:${PHONE_PRIMARY_TEL}`} className="header-phone">
             {PHONE_PRIMARY}
           </a>
           <a
             href="#contact"
             className="btn btn-primary"
-            style={{ minHeight: '38px', padding: '0.5rem 1.05rem', fontSize: '0.86rem' }}
+            style={{ minBlockSize: '40px', padding: '0.5rem 1.05rem', fontSize: '0.86rem' }}
           >
             Contact Us
           </a>
         </div>
 
         {/* Mobile Call + Menu */}
-        <div className="mobile-only" style={{ alignItems: 'center', gap: '0.45rem' }}>
+        <div className="header-mobile-actions mobile-only">
           <a
             href={`tel:${PHONE_PRIMARY_TEL}`}
             aria-label={`Call ${PHONE_PRIMARY}`}
-            style={{
-              width: '38px',
-              height: '38px',
-              borderRadius: 'var(--radius)',
-              background: 'var(--btn-navy)',
-              color: '#ffffff',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
+            className="header-icon-btn header-icon-btn-primary"
           >
-            <Phone size={17} />
+            <Phone size={18} aria-hidden="true" />
           </a>
           <button
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
-            style={{
-              width: '38px',
-              height: '38px',
-              background: '#ffffff',
-              border: '1px solid var(--border-strong)',
-              borderRadius: 'var(--radius)',
-              color: 'var(--ink)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-            }}
+            type="button"
+            onClick={openMenu}
+            aria-label="Open navigation menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="header-icon-btn"
           >
-            <Menu size={20} />
+            <Menu size={21} aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {menuOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 1010,
-            background: '#ffffff',
-            display: 'flex',
-            flexDirection: 'column',
-            overflowY: 'auto',
-            padding: '1.1rem 1.25rem 1.5rem',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '3rem', flexShrink: 0 }}>
-            <span style={{ fontFamily: 'var(--font-head)', fontSize: '1.35rem', letterSpacing: '0.03em' }}>
+      {/* Native Top-Layer Modal Navigation Drawer */}
+      <dialog
+        ref={dialogRef}
+        id="mobile-nav-drawer"
+        className="mobile-drawer"
+        aria-label="Navigation menu"
+        onClose={() => setMenuOpen(false)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) closeMenu();
+        }}
+      >
+        <div className="mobile-drawer-sheet">
+          <div className="mobile-drawer-header">
+            <span className="brand-wordmark-title" style={{ fontSize: '1.35rem' }}>
               <span style={{ fontWeight: 800, color: 'var(--btn-navy)' }}>MID</span>
               <span style={{ fontWeight: 500, color: 'var(--ink)' }}>WALK</span>
             </span>
             <button
+              type="button"
               onClick={closeMenu}
-              aria-label="Close menu"
-              style={{
-                width: '38px',
-                height: '38px',
-                background: 'transparent',
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--radius)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'var(--ink)',
-                cursor: 'pointer',
-              }}
+              aria-label="Close navigation menu"
+              className="header-icon-btn"
             >
-              <X size={20} />
+              <X size={20} aria-hidden="true" />
             </button>
           </div>
 
-          <nav style={{ display: 'flex', flexDirection: 'column', marginTop: '0.9rem' }}>
-            {[
-              ['Home', '/'],
-              ['Mobile LED Vans', '/mobile-led-vans'],
-              ['LED Walls (Kozhikode)', '/led-walls-kozhikode'],
-              ['Roadshow Vans', '/roadshow-vans'],
-              ['Kerala', '/kerala'],
-              ['Karnataka', '/karnataka'],
-              ['Tamil Nadu', '/tamil-nadu'],
-              ['Videos & Reels', '/#videos'],
-              ['Recent Work', '/#work'],
-            ].map(([label, to]) => (
-              <Link
-                key={to}
-                to={to}
-                onClick={closeMenu}
-                style={{
-                  fontSize: '1rem',
-                  fontWeight: 600,
-                  color: currentPath === to ? 'var(--sky)' : 'var(--ink)',
-                  padding: '0.8rem 0',
-                  borderBottom: '1px solid var(--border)',
-                }}
-              >
-                {label}
-              </Link>
-            ))}
+          <nav className="mobile-drawer-nav" aria-label="Mobile navigation">
+            {drawerLinks.map(([label, to]) => {
+              const isActive = currentPath === to;
+              return (
+                <Link
+                  key={to}
+                  to={to}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={closeMenu}
+                  className={isActive ? 'mobile-drawer-link mobile-drawer-link-active' : 'mobile-drawer-link'}
+                >
+                  {label}
+                </Link>
+              );
+            })}
           </nav>
 
-          <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.65rem', paddingTop: '1.25rem' }}>
-            <a href={`tel:${PHONE_PRIMARY_TEL}`} className="btn btn-primary" style={{ width: '100%' }}>
-              <Phone size={15} /> Call {PHONE_PRIMARY}
+          <div className="mobile-drawer-footer">
+            <a href={`tel:${PHONE_PRIMARY_TEL}`} className="btn btn-primary" style={{ inlineSize: '100%' }}>
+              <Phone size={15} aria-hidden="true" /> Call {PHONE_PRIMARY}
             </a>
-            <a href="#contact" onClick={closeMenu} className="btn btn-secondary" style={{ width: '100%' }}>
+            <a href="#contact" onClick={handleDrawerContact} className="btn btn-secondary" style={{ inlineSize: '100%' }}>
               Contact Us
             </a>
           </div>
         </div>
-      )}
+      </dialog>
     </header>
   );
 }

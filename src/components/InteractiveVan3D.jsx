@@ -134,6 +134,7 @@ function computeHomographyMatrix3d(srcW, srcH, dstPoints) {
 
 export default function InteractiveVan3D({ embedded = false, dark = false }) {
   const stageRef = useRef(null);
+  const tabsRef = useRef(null);
   const fileInputRef = useRef(null);
 
   const [mode, setMode] = useState('day');
@@ -198,8 +199,18 @@ export default function InteractiveVan3D({ embedded = false, dark = false }) {
     setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
   };
 
-  const handleSelectBrand = (id) => {
+  const handleSelectBrand = (id, buttonEl) => {
     setActiveId(id);
+    const track = tabsRef.current;
+    if (track && buttonEl && track.scrollWidth > track.clientWidth) {
+      const targetLeft =
+        buttonEl.offsetLeft - track.clientWidth / 2 + buttonEl.offsetWidth / 2;
+      const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({
+        left: Math.max(0, targetLeft),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    }
   };
 
   const handleTogglePlay = () => {
@@ -232,7 +243,7 @@ export default function InteractiveVan3D({ embedded = false, dark = false }) {
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
-      <div style={{ perspective: '1300px', overflow: 'hidden', background: '#071326' }}>
+      <div style={{ perspective: '1300px', overflow: 'clip', background: '#071326' }}>
         <div
           ref={stageRef}
           onPointerMove={handlePointerMove}
@@ -241,7 +252,7 @@ export default function InteractiveVan3D({ embedded = false, dark = false }) {
             position: 'relative',
             width: '100%',
             aspectRatio: '1440 / 806',
-            overflow: 'hidden',
+            overflow: 'clip',
             background: '#0a1a33',
             transformStyle: 'preserve-3d',
             transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) ${tilt.active ? 'scale(1.006)' : 'scale(1)'}`,
@@ -295,7 +306,7 @@ export default function InteractiveVan3D({ embedded = false, dark = false }) {
                 height: `${SRC_H}px`,
                 transformOrigin: '0 0',
                 transform: matrix,
-                overflow: 'hidden',
+                overflow: 'clip',
                 background: '#0a1a33',
                 boxShadow: isNight
                   ? '0 0 34px rgba(125, 194, 251, 0.52)'
@@ -417,7 +428,12 @@ export default function InteractiveVan3D({ embedded = false, dark = false }) {
 
       {/* Integrated Brand Slideshow Toolbar */}
       <div className={dark ? 'van-toolbar-dark' : 'van-toolbar-light'}>
-        <div className="van-tabs" role="tablist" aria-label="Brand screen previews">
+        <div
+          ref={tabsRef}
+          className="van-tabs"
+          role="tablist"
+          aria-label="Brand screen previews"
+        >
           {BRAND_MOCKUPS.map((brand) => {
             const isActive = activeId === brand.id;
             const cls = dark
@@ -433,7 +449,7 @@ export default function InteractiveVan3D({ embedded = false, dark = false }) {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => handleSelectBrand(brand.id)}
+                onClick={(e) => handleSelectBrand(brand.id, e.currentTarget)}
                 className={cls}
               >
                 {brand.label}
@@ -456,15 +472,15 @@ export default function InteractiveVan3D({ embedded = false, dark = false }) {
             className={
               dark
                 ? activeId === 'custom'
-                  ? 'van-action-dark van-action-dark-active'
-                  : 'van-action-dark'
+                  ? 'van-action-dark van-action-dark-active van-action-upload'
+                  : 'van-action-dark van-action-upload'
                 : activeId === 'custom'
-                  ? 'van-action-light van-action-light-active'
-                  : 'van-action-light'
+                  ? 'van-action-light van-action-light-active van-action-upload'
+                  : 'van-action-light van-action-upload'
             }
           >
-            <Upload size={13} />
-            Upload your brand ad
+            <Upload size={13} aria-hidden="true" />
+            <span>Upload your brand ad</span>
           </button>
 
           <button
@@ -472,8 +488,8 @@ export default function InteractiveVan3D({ embedded = false, dark = false }) {
             onClick={() => setMode(isNight ? 'day' : 'night')}
             className={dark ? 'van-action-dark' : 'van-action-light'}
           >
-            {isNight ? <Sun size={13} /> : <Moon size={13} />}
-            {isNight ? 'Day view' : 'Night view'}
+            {isNight ? <Sun size={13} aria-hidden="true" /> : <Moon size={13} aria-hidden="true" />}
+            <span>{isNight ? 'Day view' : 'Night view'}</span>
           </button>
 
           <button
@@ -481,10 +497,9 @@ export default function InteractiveVan3D({ embedded = false, dark = false }) {
             onClick={handleTogglePlay}
             aria-label={showSlideshowActive ? 'Pause demo slideshow' : 'Play demo slideshow'}
             title={showSlideshowActive ? 'Pause slideshow' : 'Play slideshow'}
-            className={dark ? 'van-action-dark' : 'van-action-light'}
-            style={{ padding: '0.3rem 0.55rem' }}
+            className={dark ? 'van-action-dark van-action-icon' : 'van-action-light van-action-icon'}
           >
-            {showSlideshowActive ? <Pause size={13} /> : <Play size={13} />}
+            {showSlideshowActive ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -497,7 +512,7 @@ export default function InteractiveVan3D({ embedded = false, dark = false }) {
     <section id="van-3d" className="section">
       <div className="container">
         <div style={{ maxWidth: '580px', marginBottom: '1.35rem' }}>
-          <h2 style={{ fontSize: 'clamp(1.55rem, 2.5vw, 2.05rem)', marginBottom: '0.35rem' }}>
+          <h2 style={{ fontSize: 'clamp(1.5rem, 1.15rem + 1.8vw, 2.05rem)', marginBottom: '0.35rem' }}>
             Preview your ad on our LED van
           </h2>
           <p style={{ color: 'var(--ink-body)', fontSize: '0.94rem' }}>

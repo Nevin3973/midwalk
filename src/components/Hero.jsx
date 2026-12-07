@@ -21,9 +21,9 @@ export default function Hero() {
 
             <h1
               style={{
-                fontSize: 'clamp(2.2rem, 4.1vw, 3.25rem)',
+                fontSize: 'clamp(1.85rem, 1.25rem + 3vw, 3.25rem)',
                 fontWeight: 800,
-                lineHeight: 1.07,
+                lineHeight: 1.08,
                 letterSpacing: '-0.025em',
                 color: '#ffffff',
                 marginBottom: '1rem',
@@ -37,7 +37,7 @@ export default function Hero() {
                 fontSize: '1rem',
                 color: 'var(--ink-on-dark)',
                 lineHeight: 1.65,
-                marginBottom: '1.6rem',
+                marginBottom: '1.5rem',
               }}
             >
               Mobile LED advertising vans and custom roadshow vehicles across Kerala, Karnataka, and
@@ -47,7 +47,7 @@ export default function Hero() {
 
             <div className="hero-cta-row">
               <a href="tel:+919061259745" className="btn btn-hero-primary">
-                <Phone size={15} />
+                <Phone size={15} aria-hidden="true" />
                 Call +91 9061 259 745
               </a>
               <a

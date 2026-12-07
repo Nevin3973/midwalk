@@ -32,7 +32,7 @@ export default function CustomerLogos() {
             marginBottom: '1.4rem',
           }}
         >
-          <h2 style={{ fontSize: 'clamp(1.35rem, 2.2vw, 1.7rem)' }}>
+          <h2 style={{ fontSize: 'clamp(1.3rem, 1.05rem + 1.2vw, 1.7rem)' }}>
             Brands we’ve worked with
           </h2>
           <a
@@ -41,12 +41,12 @@ export default function CustomerLogos() {
             rel="noreferrer"
             className="inline-link"
           >
-            @midwalk_advertising <ArrowUpRight size={14} />
+            @midwalk_advertising <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
       </div>
 
-      {/* Smooth Infinite Client Logo Marquee (Pauses on Hover) */}
+      {/* Smooth Infinite Client Logo Marquee (Pauses on Pointer Hover) */}
       <div className="marquee-viewport">
         <div className="marquee-track">
           {[0, 1].map((dupIndex) => (
@@ -65,7 +65,7 @@ export default function CustomerLogos() {
                   className="marquee-item"
                 >
                   <div className="logo-medallion">
-                    <img src={client.logo} alt={dupIndex === 0 ? `${client.name} logo` : ''} />
+                    <img src={client.logo} alt={dupIndex === 0 ? `${client.name} logo` : ''} loading="lazy" />
                   </div>
                   <span className="marquee-brand-name">{client.name}</span>
                 </a>

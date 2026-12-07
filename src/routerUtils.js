@@ -7,23 +7,29 @@ export function normalizePath(pathname) {
 
 export function navigate(to) {
   const [rawPath, hash] = to.split('#');
-  const nextPath = normalizePath(rawPath || '/');
   const currentPath = normalizePath(window.location.pathname);
+  const nextPath = rawPath ? normalizePath(rawPath) : currentPath;
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const scrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
 
   if (nextPath !== currentPath) {
     window.history.pushState({}, '', hash ? `${nextPath}#${hash}` : nextPath);
     window.dispatchEvent(new PopStateEvent('popstate'));
+  } else if (hash && window.location.hash !== `#${hash}`) {
+    window.history.replaceState({}, '', `${nextPath}#${hash}`);
   }
 
   if (hash) {
-    window.setTimeout(() => {
-      const target = document.getElementById(hash);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 40);
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        const target = document.getElementById(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: scrollBehavior });
+        }
+      }, 40);
+    });
   } else {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehavior });
   }
 }
 

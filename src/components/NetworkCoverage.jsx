@@ -7,10 +7,8 @@ export default function NetworkCoverage() {
     <section id="coverage" className="section section-neutral">
       <div className="container">
         <div style={{ marginBottom: '1.5rem' }}>
-          <h2 style={{ fontSize: 'clamp(1.55rem, 2.6vw, 2.05rem)', marginBottom: '0.3rem' }}>
-            Where we operate
-          </h2>
-          <p style={{ color: 'var(--ink-body)', fontSize: '0.94rem', maxWidth: '620px' }}>
+          <h2 className="section-title">Where we operate</h2>
+          <p className="section-subtitle" style={{ maxWidth: '620px' }}>
             Mobile LED vans and roadshow vehicles available across Kerala, Karnataka, and Tamil
             Nadu. Select your city or state to enquire.
           </p>
@@ -23,7 +21,7 @@ export default function NetworkCoverage() {
                 {group.state}
               </h3>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem 1.15rem' }}>
+              <div className="city-links-wrap">
                 {group.districts.map((d) => (
                   <Link key={d.slug} to={d.slug} className="city-link">
                     {d.name}
@@ -32,7 +30,7 @@ export default function NetworkCoverage() {
               </div>
 
               <Link to={group.statePath} className="inline-link" style={{ justifySelf: 'start' }}>
-                {group.state} <ArrowRight size={13} />
+                {group.state} <ArrowRight size={13} aria-hidden="true" />
               </Link>
             </div>
           ))}

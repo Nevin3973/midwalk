@@ -61,7 +61,7 @@ export default function Footer() {
         <div className="container">
           <div className="two-col">
             <div>
-              <h2 style={{ fontSize: 'clamp(1.55rem, 2.6vw, 2.05rem)', marginBottom: '0.5rem' }}>
+              <h2 className="section-title" style={{ marginBottom: '0.5rem' }}>
                 Book a van or LED wall
               </h2>
               <p style={{ color: 'var(--ink-body)', fontSize: '0.95rem', lineHeight: 1.62, marginBottom: '1.5rem', maxWidth: '440px' }}>
@@ -80,7 +80,7 @@ export default function Footer() {
                       fontFamily: 'var(--font-head)',
                       fontWeight: 800,
                       color: 'var(--btn-navy)',
-                      fontSize: '1.55rem',
+                      fontSize: 'clamp(1.3rem, 1.05rem + 1.4vw, 1.55rem)',
                       letterSpacing: '-0.015em',
                     }}
                   >
@@ -121,7 +121,7 @@ export default function Footer() {
                     title="Call"
                     className="social-btn"
                   >
-                    <Phone size={16} />
+                    <Phone size={16} aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -134,6 +134,8 @@ export default function Footer() {
                   <input
                     id="enq-name"
                     type="text"
+                    name="name"
+                    autoComplete="name"
                     required
                     placeholder="Your name or company"
                     value={form.name}
@@ -146,6 +148,8 @@ export default function Footer() {
                   <input
                     id="enq-phone"
                     type="tel"
+                    name="phone"
+                    autoComplete="tel"
                     required
                     placeholder="+91"
                     value={form.phone}
@@ -161,6 +165,8 @@ export default function Footer() {
                   <input
                     id="enq-city"
                     type="text"
+                    name="city"
+                    autoComplete="address-level2"
                     placeholder="e.g. Kozhikode, Kochi, Bengaluru"
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
@@ -171,6 +177,7 @@ export default function Footer() {
                   <label htmlFor="enq-format" className="field-label">Service</label>
                   <select
                     id="enq-format"
+                    name="format"
                     value={form.format}
                     onChange={(e) => setForm({ ...form, format: e.target.value })}
                     className="field-input"
@@ -187,6 +194,7 @@ export default function Footer() {
                 <label htmlFor="enq-notes" className="field-label">Dates or notes</label>
                 <textarea
                   id="enq-notes"
+                  name="notes"
                   rows={3}
                   placeholder="Preferred dates, number of days, or route details..."
                   value={form.notes}
@@ -196,7 +204,7 @@ export default function Footer() {
                 />
               </div>
 
-              <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '0.15rem' }}>
+              <button type="submit" className="btn btn-primary" style={{ inlineSize: '100%', marginTop: '0.15rem' }}>
                 <WhatsAppIcon size={16} color="#ffffff" /> Send enquiry on WhatsApp
               </button>
             </form>
@@ -204,14 +212,8 @@ export default function Footer() {
         </div>
       </section>
 
-      <footer
-        className="site-footer"
-        style={{
-          background: 'var(--navy-deep)',
-          color: 'var(--ink-on-dark)',
-        }}
-      >
-        <div className="container" style={{ paddingTop: '2.25rem', paddingBottom: '1.75rem' }}>
+      <footer className="site-footer">
+        <div className="container site-footer-inner">
           <div className="footer-grid">
             <div className="footer-brand-col">
               <Link
@@ -231,7 +233,7 @@ export default function Footer() {
               <p style={{ fontSize: '0.82rem', color: 'var(--ink-on-dark)', lineHeight: 1.55, marginBottom: '0.9rem' }}>
                 Take Your Brand For A Ride. Mobile LED vans, roadshows &amp; fixed LED walls in Kozhikode.
               </p>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
                 <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram" className="social-btn-dark">
                   <InstagramIcon size={15} />
                 </a>
@@ -239,16 +241,14 @@ export default function Footer() {
                   <WhatsAppIcon size={15} color="currentColor" />
                 </a>
                 <a href={`tel:${PHONE_PRIMARY_TEL}`} aria-label="Call Midwalk" className="social-btn-dark">
-                  <Phone size={14} />
+                  <Phone size={14} aria-hidden="true" />
                 </a>
               </div>
             </div>
 
             <div>
-              <div style={{ fontFamily: 'var(--font-head)', fontSize: '0.84rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.65rem' }}>
-                Services
-              </div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.84rem' }}>
+              <div className="footer-col-heading">Services</div>
+              <ul className="footer-links-list">
                 <li><Link to="/mobile-led-vans" className="footer-link">Mobile LED Vans</Link></li>
                 <li><Link to="/led-walls-kozhikode" className="footer-link">LED Walls — Kozhikode</Link></li>
                 <li><Link to="/roadshow-vans" className="footer-link">Roadshow &amp; Election Vans</Link></li>
@@ -256,10 +256,8 @@ export default function Footer() {
             </div>
 
             <div>
-              <div style={{ fontFamily: 'var(--font-head)', fontSize: '0.84rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.65rem' }}>
-                Locations
-              </div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.84rem' }}>
+              <div className="footer-col-heading">Locations</div>
+              <ul className="footer-links-list">
                 <li><Link to="/kerala" className="footer-link">Kerala</Link></li>
                 <li><Link to="/karnataka" className="footer-link">Karnataka</Link></li>
                 <li><Link to="/tamil-nadu" className="footer-link">Tamil Nadu</Link></li>
@@ -267,10 +265,8 @@ export default function Footer() {
             </div>
 
             <div>
-              <div style={{ fontFamily: 'var(--font-head)', fontSize: '0.84rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.65rem' }}>
-                Popular Cities
-              </div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.84rem' }}>
+              <div className="footer-col-heading">Popular Cities</div>
+              <ul className="footer-links-list">
                 <li><Link to="/kozhikode" className="footer-link">Kozhikode</Link></li>
                 <li><Link to="/kochi" className="footer-link">Kochi</Link></li>
                 <li><Link to="/bengaluru" className="footer-link">Bengaluru</Link></li>
@@ -279,10 +275,8 @@ export default function Footer() {
             </div>
 
             <div>
-              <div style={{ fontFamily: 'var(--font-head)', fontSize: '0.84rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.65rem' }}>
-                Contact
-              </div>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.45rem', fontSize: '0.84rem' }}>
+              <div className="footer-col-heading">Contact</div>
+              <ul className="footer-links-list">
                 <li>
                   <a href={`tel:${PHONE_PRIMARY_TEL}`} className="footer-link" style={{ color: '#ffffff', fontWeight: 600 }}>
                     {PHONE_PRIMARY}
@@ -300,18 +294,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div
-            style={{
-              paddingTop: '1.15rem',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '0.5rem 1rem',
-              fontSize: '0.78rem',
-              color: 'var(--ink-dim-dark)',
-            }}
-          >
+          <div className="footer-bottom-bar">
             <span>© {new Date().getFullYear()} Midwalk Advertising.</span>
             <span>Kozhikode · Kerala · Karnataka · Tamil Nadu</span>
           </div>

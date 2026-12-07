@@ -81,113 +81,118 @@ const SERVICES = [
   },
 ];
 
+function ServiceMediaStage({ service, className = 'service-stage' }) {
+  return (
+    <div className={className}>
+      <div className={service.mediaType === 'diptych' ? 'stage-diptych' : undefined}>
+        {service.photos.map((photo) => (
+          <img
+            key={photo.src}
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            className="stage-photo"
+          />
+        ))}
+      </div>
+      <p className="stage-caption">{service.caption}</p>
+    </div>
+  );
+}
+
 export default function Services() {
   const [activeId, setActiveId] = useState(SERVICES[0].id);
   const current = SERVICES.find((s) => s.id === activeId) || SERVICES[0];
 
+  const handleSelect = (id, rowEl) => {
+    if (id === activeId) return;
+    const isNarrow = typeof window !== 'undefined' && window.innerWidth <= 960;
+    const prevTop = isNarrow && rowEl ? rowEl.getBoundingClientRect().top : null;
+
+    setActiveId(id);
+
+    if (prevTop !== null && rowEl) {
+      window.requestAnimationFrame(() => {
+        const nextTop = rowEl.getBoundingClientRect().top;
+        if (nextTop < 80) {
+          window.scrollBy({
+            top: nextTop - Math.max(84, prevTop),
+            behavior: 'instant',
+          });
+        }
+      });
+    }
+  };
+
   return (
     <section id="services" className="section section-neutral">
       <div className="container">
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'baseline',
-            justifyContent: 'space-between',
-            gap: '0.75rem 1.5rem',
-            marginBottom: '1.75rem',
-          }}
-        >
+        <div className="section-header">
           <div>
-            <h2 style={{ fontSize: 'clamp(1.55rem, 2.6vw, 2.05rem)', marginBottom: '0.3rem' }}>
-              Our services
-            </h2>
-            <p style={{ color: 'var(--ink-body)', fontSize: '0.94rem' }}>
+            <h2 className="section-title">Our services</h2>
+            <p className="section-subtitle">
               Your brand deserves some fresh air — select a format to preview real deployments.
             </p>
           </div>
-          <a href="#contact" className="btn btn-primary" style={{ minHeight: '40px', padding: '0.5rem 1.1rem', fontSize: '0.85rem' }}>
+          <a href="#contact" className="btn btn-primary section-cta-btn">
             Check availability
           </a>
         </div>
 
         <div className="services-split">
-          {/* Left: Clean Selectable Editorial List (Zero 2x2 SaaS Cards) */}
-          <div className="service-list" role="tablist" aria-label="Midwalk advertising services">
+          {/* Left: Clean Selectable Editorial List */}
+          <div className="service-list">
             {SERVICES.map((item) => {
               const isActive = item.id === activeId;
               return (
-                <div
+                <article
                   key={item.id}
-                  role="tab"
-                  tabIndex={0}
-                  aria-selected={isActive}
-                  onClick={() => setActiveId(item.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setActiveId(item.id);
-                    }
-                  }}
+                  onClick={(e) => handleSelect(item.id, e.currentTarget)}
                   className={isActive ? 'service-row service-row-active' : 'service-row'}
                 >
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'baseline',
-                      justifyContent: 'space-between',
-                      gap: '0.75rem',
-                      marginBottom: '0.35rem',
+                  <button
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelect(item.id, e.currentTarget.closest('.service-row'));
                     }}
+                    className="service-row-trigger"
                   >
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: isActive ? 'var(--btn-navy)' : 'var(--ink)' }}>
-                      {item.title}
-                    </h3>
-                    <span style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--ink-muted)', whiteSpace: 'nowrap' }}>
-                      {item.area}
-                    </span>
-                  </div>
+                    <div className="service-row-head">
+                      <h3 className={isActive ? 'service-row-title service-row-title-active' : 'service-row-title'}>
+                        {item.title}
+                      </h3>
+                      <span className="service-area-badge">{item.area}</span>
+                    </div>
 
-                  <p style={{ fontSize: '0.9rem', color: 'var(--ink-body)', lineHeight: 1.58, marginBottom: '0.55rem' }}>
-                    {item.summary}
-                  </p>
+                    <p className="service-summary">{item.summary}</p>
+                  </button>
 
                   <Link
                     to={item.to}
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-link"
-                    style={{ fontSize: '0.84rem' }}
+                    className="inline-link service-cta-link"
                   >
-                    {item.cta} <ArrowRight size={13} />
+                    {item.cta} <ArrowRight size={13} aria-hidden="true" />
                   </Link>
-                </div>
+
+                  {isActive && (
+                    <ServiceMediaStage
+                      service={item}
+                      className="service-stage service-stage-mobile"
+                    />
+                  )}
+                </article>
               );
             })}
           </div>
 
-          {/* Right: Uncropped Real Photography Stage (Natural Proportions, Zero Cropping!) */}
-          <div className="service-stage">
-            <div className={current.mediaType === 'diptych' ? 'stage-diptych' : undefined}>
-              {current.photos.map((photo) => (
-                <img
-                  key={photo.src}
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="stage-photo"
-                />
-              ))}
-            </div>
-            <p
-              style={{
-                fontSize: '0.83rem',
-                color: 'var(--ink-on-dark)',
-                marginTop: '0.75rem',
-                lineHeight: 1.5,
-              }}
-            >
-              {current.caption}
-            </p>
-          </div>
+          {/* Right: Uncropped Real Photography Stage (Desktop Split View) */}
+          <ServiceMediaStage
+            service={current}
+            className="service-stage service-stage-desktop"
+          />
         </div>
       </div>
     </section>
